@@ -209,3 +209,38 @@ Field | Type | Constraints | Example | Notes
 `plenary` | ForeignKey(Plenary) | blank, null |   | Parent plenary
 `lunches` | ManyToManyField(Lunch) | blank |   | Associated lunches
 
+## Issue
+
+An agenda item in a forum.
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`name` | CharField, max_length=256 | required | "Climate Change" | Official issue title
+`forum`| ForeignKey(Forum) | required | "First Committee" | Forum in which it is debated
+
+## Document
+
+A PDF document for the conference.
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`name` | CharField, max_length=100 | required | "Rules of Procedure" | Document name
+`file` | FileField | required | "documents/rules.pdf" | Document file
+`created` | DateTimeField | auto_now_add=True | 2025-05-01 09:00 | Creation timestamp
+`author` | CharField, max_length=100 | blank, null | "John Doe" | Document author
+
+## ResearchReport
+
+Background research report for one issue. Inherits from [`Document`](https://github.com/model-united-nations-of-luebeck/CMS-backend/wiki/Data-Model-Overview#document).
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`issue` | ForeignKey(Issue) | required | "Climate Change" | Issue the report belongs to
+
+## PositionPaper
+
+A document stating a delegation’s position. Inherits from [`Document`](https://github.com/model-united-nations-of-luebeck/CMS-backend/wiki/Data-Model-Overview#document).
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`delegate` | ForeignKey(Delegate) | required | "John Doe" | Authoring delegate
