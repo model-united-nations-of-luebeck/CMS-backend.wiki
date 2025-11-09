@@ -17,3 +17,25 @@ Field | Type | Constraints | Example | Notes
 `treasurer` | CharField, max_length=50 | required | "Max Mustermann" | 
 `vice_treasurer` | CharField, max_length=50 | required | "Julia Example" | 
 
+## School
+Represents a school that is planning to attend the conference.
+HOUSING_OPTIONS = 
+STATUS_CHOICES = 
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`user` | OneToOneField(User) | required |   | Linked user object
+`name` | CharField, max_length=50 | required | "Thomas-Mann-Schule" | Used for badges and certificates
+`street` | CharField, max_length=50 | blank, null | "Hauptstraße 1" | Optional
+`city` | CharField, max_length=50 | blank, null | "Lübeck" | Optional
+`zipcode` | CharField, max_length=10 | blank, null | "23554" | Optional
+`country` | CharField, max_length=50 | blank, null | "Germany" | Optional
+`requested` | PositiveSmallIntegerField | blank, null | 25 | Requested number of students
+`housing_delegates` | CharField, choices=HOUSING_OPTIONS, max_length=50 | blank | "hostel" | Housing for delegates
+`housing_mun_directors` | CharField, choices=HOUSING_OPTIONS, max_length=50 | blank | "guest family" | Housing for MUN Directors
+`registration_status` | CharField, choices=STATUS_CHOICES, max_length=50 | default=WAITING_FOR_PRE_REGISTRATION | "PRE_REGISTRATION_DONE" | Stage of registration
+`fee_paid` | BooleanField | default=False | True | Whether pre-registration fee is paid
+`arrival` | TextField | blank, null | "2025-05-12, 10:00, train station" | Arrival information
+`departure` | TextField | blank, null | "2025-05-18, 17:00, train station" | Departure information
+`comment` | TextField | blank, null | "Outstanding fees noted" | Internal notes
+
