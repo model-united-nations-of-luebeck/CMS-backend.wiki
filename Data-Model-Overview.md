@@ -67,7 +67,7 @@ Field | Type | Constraints | Example | Notes
 
 ## Room
 
-Represents a room within a conference location, inherits all other fields from [Location](location) `Location`.
+Represents a room within a conference location, inherits all other fields from [`Location`](https://github.com/model-united-nations-of-luebeck/CMS-backend/wiki/Data-Model-Overview#location) .
 
 Field | Type | Constraints | Example | Notes
 -- | -- | -- | -- | --
