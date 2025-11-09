@@ -67,10 +67,25 @@ Field | Type | Constraints | Example | Notes
 
 ## Room
 
-Represents a room within a conference location, inherits all other fields from [`Location`](https://github.com/model-united-nations-of-luebeck/CMS-backend/wiki/Data-Model-Overview#location) .
+Represents a room within a conference location, inherits all other fields from [`Location`](https://github.com/model-united-nations-of-luebeck/CMS-backend/wiki/Data-Model-Overview#location).
 
 Field | Type | Constraints | Example | Notes
 -- | -- | -- | -- | --
 `room_number` | CharField, max_length=10 | required | "0.23" | Room identifier
 `floor` | PositiveSmallIntegerField | required | 0 | Ground=0, first=1, etc.
 
+## Person
+
+Abstract model representing a human being. UUID used as primary key.
+
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`id` | UUIDField | primary_key, default=uuid.uuid4 |   | Avoids ID guessing
+`first_name` | CharField, max_length=50 | blank | "John" | Optional
+`last_name` | CharField, max_length=50 | blank | "Doe" | Optional
+`gender` | CharField, choices=GENDER_CHOICES, max_length=1 | default=FEMALE | "m" | Gender choice
+`email` | EmailField | blank, null, unique | "john@example.com" | For passwordless login
+`mobile` | PhoneNumberField | blank, null | "+491701234567" | Include country code
+`birthday` | DateField | blank, null | 2005-05-01 | Optional
+`pronouns` | CharField, max_length=50 | blank, null | "she/her" | Optional, also other pronoun combinations separated by "/" work
