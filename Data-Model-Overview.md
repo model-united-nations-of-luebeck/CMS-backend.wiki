@@ -19,8 +19,8 @@ Field | Type | Constraints | Example | Notes
 
 ## School
 Represents a school that is planning to attend the conference.
-HOUSING_OPTIONS = 
-STATUS_CHOICES = 
+* HOUSING_OPTIONS = `hostel`, `guest family`, `other`
+* STATUS_CHOICES = `WAITING_FOR_PRE_REGISTRATION`,`PRE_REGISTRATION_DONE`, `WAITING_FOR_FINAL_REGISTRATION`, `FINAL_REGISTRATION_DONE`, `CANCELED`
 
 Field | Type | Constraints | Example | Notes
 -- | -- | -- | -- | --
@@ -38,4 +38,18 @@ Field | Type | Constraints | Example | Notes
 `arrival` | TextField | blank, null | "2025-05-12, 10:00, train station" | Arrival information
 `departure` | TextField | blank, null | "2025-05-18, 17:00, train station" | Departure information
 `comment` | TextField | blank, null | "Outstanding fees noted" | Internal notes
+
+## MemberOrganization
+
+Represents a UN member, observer, NGO, IGO, or other organization.
+* STATUS_CHOICES = `member state`, `observer state`, `former member state`, `non-governmental organization`, `inter-governmental organization`, `UN sub-body`
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`name` | CharField, max_length=50 | required | "Russia" | Common short name
+`official_name` | CharField, max_length=150 | required | "Russian Federation" | Official name on UN documents
+`placard_name` | CharField, max_length=50 | required | "Russia" | Best readable compromise for placard
+`status` | CharField, choices=STATUS_CHOICES, max_length=50 | default=MEMBER_STATE | "member state" | Role in UN
+`active` | BooleanField | default=False | True | Represented at this conference
+`flag` | URLField, max_length=250 | blank, null | "https://..." | URL to SVG flag
 
