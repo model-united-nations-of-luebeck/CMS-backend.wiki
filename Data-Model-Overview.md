@@ -89,3 +89,20 @@ Field | Type | Constraints | Example | Notes
 `mobile` | PhoneNumberField | blank, null | "+491701234567" | Include country code
 `birthday` | DateField | blank, null | 2005-05-01 | Optional
 `pronouns` | CharField, max_length=50 | blank, null | "she/her" | Optional, also other pronoun combinations separated by "/" work
+
+## Participant
+
+Represents a participant in the conference. Inherits from [`Person`](https://github.com/model-united-nations-of-luebeck/CMS-backend/wiki/Data-Model-Overview#person).
+
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`user` | OneToOneField(User) | blank, null |   | Linked user
+`role` | CharField, max_length=15 | blank, editable=False | "delegate" | Conference role
+`picture` | ImageField | blank, null |   | Passport-style badge photo
+`extras` | TextField | blank, null | "Vegetarian" | Dietary or other info
+`data_consent_time` | DateTimeField | blank, null | 2025-05-01 10:00 | When consent given
+`data_consent_ip` | GenericIPAddressField | blank, null | "127.0.0.1" | IP of consent
+`media_consent_time` | DateTimeField | blank, null | 2025-05-01 10:05 | Media consent time
+`media_consent_ip` | GenericIPAddressField | blank, null | "127.0.0.1" | Media consent IP
+
