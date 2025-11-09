@@ -106,6 +106,68 @@ Field | Type | Constraints | Example | Notes
 `media_consent_time` | DateTimeField | blank, null | 2025-05-01 10:05 | Media consent time
 `media_consent_ip` | GenericIPAddressField | blank, null | "127.0.0.1" | Media consent IP
 
+## Delegate
+
+Main participants representing delegations in a forum. Inherits from [`Participant`](https://github.com/model-united-nations-of-luebeck/CMS-backend/wiki/Data-Model-Overview#participant).
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`ambassador` | BooleanField | default=False | True | Is the delegation's ambassador
+`first_timer` | BooleanField | default=True | False | First MUN conference
+`represents` | ForeignKey(MemberOrganization) | required | Russia | Member organization represented
+`school` | ForeignKey(School) | blank, null | "Thomas-Mann-Schule" | School attended
+`forum` | ForeignKey(Forum) | required | "First Committee" | Forum the delegate participates in
+
+## StudentOfficer
+
+Chairs a forum. Inherits from [`Participant`](https://github.com/model-united-nations-of-luebeck/CMS-backend/wiki/Data-Model-Overview#participant).
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`position_name` | CharField, max_length=100 | required | "Vice-Chairman of First Committee" | Full position title
+`school_name` | CharField, max_length=50 | required | "Thomas-Mann-Schule" | School name
+`forum` | ForeignKey(Forum) | blank, null | "First Committee" | Forum chaired
+`plenary` | ForeignKey(Plenary) | blank, null | "General Assembly" | Optional plenary
+
+## MUNDirector
+
+Supervises school delegates. Inherits from [`Participant`](https://github.com/model-united-nations-of-luebeck/CMS-backend/wiki/Data-Model-Overview#participant).
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`english_teacher` | BooleanField | default=True | True | Is English teacher
+`school` | ForeignKey(School) | required | "Thomas-Mann-Schule" | School taught
+
+## Executive
+
+Organising team member. Inherits from [`Participant`](https://github.com/model-united-nations-of-luebeck/CMS-backend/wiki/Data-Model-Overview#participant).
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`position_name` | CharField, max_length=50 | required | "Assistant Head of School Management" | Role
+`school_name` | CharField, max_length=50 | default="Thomas-Mann-Schule" | "Thomas-Mann-Schule" | School name
+
+## Staff
+
+Conference staff member. Inherits from [`Participant`](https://github.com/model-united-nations-of-luebeck/CMS-backend/wiki/Data-Model-Overview#participant).
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`position_name` | CharField, max_length=50 | required | "IT Staff" | Role
+`school_name` | CharField, max_length=50 | default="Thomas-Mann-Schule" | "Thomas-Mann-Schule" | School name
+
+## Advisor
+
+Former participant supporting the conference. Inherits from [`Participant`](https://github.com/model-united-nations-of-luebeck/CMS-backend/wiki/Data-Model-Overview#participant).
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`car` | BooleanField | default=False | True | Has a car available
+`availability` | CharField, max_length=512 | blank, null | "Mon-Fri evenings" | Availability during conference
+`experience` | CharField, max_length=512 | blank, null | "School Management 2013" | Prior MUN experience
+`help` | CharField, max_length=512 | blank, null | "Logistics, registration" | Areas of help
+
+
 ## Event
 
 Represents an event during the conference.
