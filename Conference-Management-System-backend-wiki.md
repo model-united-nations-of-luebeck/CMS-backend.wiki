@@ -75,7 +75,8 @@ There are some further endpoints:
     "pdfs/": For generated PDFs
     "stats/": For statistics about the stored data
 
-## Data Schema
+## Data Model Overview
+An overview of the data model including descriptions and fields of each model can be found here
 
 ## Useful tutorial webpages
 
