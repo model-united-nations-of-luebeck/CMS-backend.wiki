@@ -53,3 +53,24 @@ Field | Type | Constraints | Example | Notes
 `active` | BooleanField | default=False | True | Represented at this conference
 `flag` | URLField, max_length=250 | blank, null | "https://..." | URL to SVG flag
 
+## Location
+
+Represents a conference venue that can be shown on a map.
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`name` | CharField, max_length=100 | required | "Thomas-Mann-Schule" | Venue name
+`latitude` | DecimalField, max_digits=9, decimal_places=6 | required | 53.860421 | Latitude
+`longitude` | DecimalField, max_digits=9, decimal_places=6 | required | 10.713462 | Longitude
+`zoom_level` | PositiveSmallIntegerField | required | 15 | Map zoom level 1–20
+`address` | CharField, max_length=100 | required | "Thomas-Mann-Straße 14" | Street and number
+
+## Room
+
+Represents a room within a conference location, inherits all other fields from [Location](location) `Location`.
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`room_number` | CharField, max_length=10 | required | "0.23" | Room identifier
+`floor` | PositiveSmallIntegerField | required | 0 | Ground=0, first=1, etc.
+
