@@ -106,3 +106,44 @@ Field | Type | Constraints | Example | Notes
 `media_consent_time` | DateTimeField | blank, null | 2025-05-01 10:05 | Media consent time
 `media_consent_ip` | GenericIPAddressField | blank, null | "127.0.0.1" | Media consent IP
 
+## Event
+
+Represents an event during the conference.
+
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`name` | CharField, max_length=100 | required | "Opening Ceremony" | Event name
+`day` | DateField | required | 2025-05-13 | Event day
+`start_time` | TimeField | required | 09:00 | Start time
+`end_time` | TimeField | blank, null | 11:00 | End time
+`info` | CharField, max_length=200 | blank, null | "Dress code: Formal" | Additional info
+`location` | ForeignKey(Location) | blank, null |   | Event venue
+`relevance` | MultiSelectField(choices=Participant.ROLE_CHOICES) | blank, null | ["delegate", "advisor"] | Roles relevant to event
+
+## Plenary
+
+Represents a plenary session of several forums, e.g. a General Assembly or ECOSOC.
+
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`name` | CharField, max_length=50 | required | "General Assembly" | Plenary name
+`abbreviation` | CharField, max_length=10 | blank, null | "GA" | Short name
+`location` | ForeignKey(Location) | blank, null |   | Venue
+`lunches` | ManyToManyField(Lunch) | blank |   | Associated lunches
+
+## Forum
+
+Represents a UN body, usually a committee, council, or special conference.
+
+Field | Type | Constraints | Example | Notes
+-- | -- | -- | -- | --
+`name` | CharField, max_length=50 | required | "First Committee" | Forum name
+`abbreviation` | CharField, max_length=10 | blank, null | "GA1" | Short name
+`subtitle` | CharField, max_length=75 | blank, null | "Disarmament and International Security" | Optional
+`email` | EmailField | blank, null | "ga1@example.com" | Contact email
+`room` | ForeignKey(Room) | blank, null |   | Assigned room
+`plenary` | ForeignKey(Plenary) | blank, null |   | Parent plenary
+`lunches` | ManyToManyField(Lunch) | blank |   | Associated lunches
+
