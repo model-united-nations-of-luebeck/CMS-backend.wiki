@@ -76,7 +76,7 @@ There are some further endpoints:
     "stats/": For statistics about the stored data
 
 ## Data Model Overview
-An overview of the data model including descriptions and fields of each model can be found here
+An overview of the data model including descriptions and fields of each model can be found [on the corresponding page](https://github.com/model-united-nations-of-luebeck/CMS-backend/wiki/Data-Model-Overview).
 
 ## Useful tutorial webpages
 
