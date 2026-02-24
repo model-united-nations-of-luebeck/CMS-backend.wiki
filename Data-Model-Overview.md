@@ -105,6 +105,8 @@ Field | Type | Constraints | Example | Notes
 `data_consent_ip` | GenericIPAddressField | blank, null | "127.0.0.1" | IP of consent
 `media_consent_time` | DateTimeField | blank, null | 2025-05-01 10:05 | Media consent time
 `media_consent_ip` | GenericIPAddressField | blank, null | "127.0.0.1" | Media consent IP
+`organizers_notice_time` | DateTimeField | blank, null | 2025-05-01 10:10| Organizer's notice confirmation time
+`organizers_notice_ip` | GenericIPAddressField | blank, null|"127.0.0.1" | Organizer's notice confirmation IP
 
 ## Delegate
 
